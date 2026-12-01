@@ -1,7 +1,7 @@
 import scipy.fft
 import numpy as np
 
-class VisualizeFFT:
+class VisualizeFT:
     def __init__(self, sample_rate, window_size=1024, hop_size=512):
         self.signal = None
         self.sample_rate = sample_rate
@@ -27,7 +27,10 @@ class VisualizeFFT:
 
         self.raw_fft = scipy.fft.rfft(self.signal)
         self.freqs = scipy.fft.rfftfreq(num_samples, d=1/self.sample_rate)
-        self.magnitude = (2*np.abs(self.raw_fft))/num_samples
+        self.magnitude = np.abs(self.raw_fft) / num_samples
+        self.magnitude[1:] *= 2
+        if num_samples % 2 == 0:
+            self.magnitude[-1] /= 2
         self.magnitude_db = 20 * np.log10(np.maximum(self.magnitude,1e-12))
 
     def get_spectrum(self):

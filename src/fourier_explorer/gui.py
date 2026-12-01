@@ -21,7 +21,7 @@ from scipy.io import wavfile
 import numpy as np
 from .signal_generator import SignalGenerator
 from .waves import *
-from .visualize_fft import VisualizeFFT
+from .visualize_fft import VisualizeFT
 from scipy.signal import resample
 
 SAMPLE_RATE = 48000
@@ -31,11 +31,11 @@ class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
 
-        self.setWindowTitle("FFT Visualizer")
+        self.setWindowTitle("Fourier Explorer")
         self.resize(1200, 700)
 
         self.generator = SignalGenerator(sample_rate=SAMPLE_RATE, duration=60.0)
-        self.visualizer = VisualizeFFT(sample_rate=SAMPLE_RATE)
+        self.visualizer = VisualizeFT(sample_rate=SAMPLE_RATE)
 
 
         # -----------------------
